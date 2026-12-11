@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Arthur Parois, AI video ads</title>
+<meta name="claude:search" content="Portfolio of an AI video ad creator: a full-screen showreel, then thirteen vertical films laid on an editing track you scroll through. 3D dialogue drama, UGC, animation, product films and channel videos.">
+<meta name="description" content="AI video ads for brands and agencies: drama, UGC, 3D animation, product films.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : une salle de montage la nuit, sûre d'elle et joueuse ; les films parlent, le texte reste court.
+   IDEA   : le site se comporte comme un logiciel de montage : un timecode qui avance avec le défilement, une piste où les films sont posés bout à bout, une tête de lecture rouge qui lit le film qu'elle traverse.
+   PICTURE: le showreel en triptyque plein écran, puis les films eux-mêmes sur la piste.
+   COLOUR/TYPE : graphite, ivoire, un seul rouge « tête de lecture » ; chaque film garde sa couleur de clip. Archivo variable, de très étroit à très large.
+   LAYOUT : barre fixe, showreel, manifeste, piste épinglée (liste verticale sur mobile), méthode, contact. */
+:root{color-scheme:dark;--bg:#121317;--raise:#1A1C21;--ink:#ECE8E1;--mut:#9C988F;--line:rgba(236,232,225,.13);--rec:#FF4130;--f:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--g:clamp(18px,4.5vw,64px)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--f);font-variation-settings:"wdth" 100;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--rec);outline-offset:3px;border-radius:3px}
+.btn{display:inline-flex;align-items:center;gap:.6em;min-height:46px;padding:.75em 1.35em;border-radius:999px;border:0;cursor:pointer;text-decoration:none;font:600 .95rem var(--f);transition:background .2s,color .2s}
+.btn.red{background:var(--rec);color:#160806}.btn.red:hover{background:var(--ink)}
+.btn.ghost{background:rgba(236,232,225,.1);color:var(--ink);backdrop-filter:blur(8px)}.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn svg{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--g);background:linear-gradient(rgba(18,19,23,.85),rgba(18,19,23,0));pointer-events:none}
+.bar>*{pointer-events:auto}
+.me{font-weight:800;font-variation-settings:"wdth" 118;letter-spacing:.01em;text-decoration:none;display:flex;align-items:center;gap:.55em}
+.me i{width:10px;height:10px;border-radius:50%;background:var(--rec);box-shadow:0 0 0 0 rgba(255,65,48,.6);animation:rec 1.6s infinite}
+@keyframes rec{70%{box-shadow:0 0 0 9px rgba(255,65,48,0)}}
+.tc{font:600 .95rem var(--f);font-variant-numeric:tabular-nums;color:var(--mut);letter-spacing:.04em}
+.tc b{color:var(--ink);font-weight:600}
+.bar .btn{min-height:40px;padding:.55em 1.1em;font-size:.88rem}
+@media (max-width:640px){.tc{display:none}}
+</style>
+<header class="bar">
+  <a class="me" href="#top"><i aria-hidden="true"></i>Arthur Parois</a>
+  <span class="tc" aria-hidden="true">TC <b id="tc">00:00:00:00</b></span>
+  <a class="btn red" href="#contact">Contact me</a>
+</header>
+
+<style>
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;align-items:end;background:#0B0C0E}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,19,23,0) 35%,rgba(18,19,23,.55) 62%,var(--bg) 100%)}
+.hcopy{position:relative;z-index:2;padding:0 var(--g) clamp(28px,5vh,64px);display:grid;gap:clamp(14px,2.4vh,26px)}
+.name{margin:0;font-weight:880;line-height:.84;font-size:clamp(3.4rem,12.2vw,12.5rem);letter-spacing:-.015em;text-transform:uppercase}
+.name .w{display:block;white-space:nowrap}
+.name .l{display:inline-block;font-variation-settings:"wdth" var(--w,125);--w:125}
+.hrow{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 40px}
+.hrow p{margin:0;max-width:46ch;font-size:clamp(1.02rem,1.35vw,1.2rem)}
+.hrow .acts{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<section class="hero" id="top" aria-label="Showreel">
+  <video id="reel" muted loop playsinline autoplay preload="auto" poster="reel.jpg"></video>
+  <div class="hcopy">
+    <h1 class="name" id="name"><span class="w">Arthur</span><span class="w">Parois</span></h1>
+    <div class="hrow">
+      <p>AI video ads for brands and agencies. Drama, UGC, animation, product films: I write, generate, edit and do the sound.</p>
+      <div class="acts">
+        <button class="btn ghost" id="reelSound" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 6h3l4-3v10L5 10H2z"/></svg><span>Showreel with sound</span></button>
+        <a class="btn red" href="#piste">See the films</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mani{padding:clamp(80px,14vh,170px) var(--g)}
+.mani p{margin:0 auto;max-width:22ch;font-weight:760;font-variation-settings:"wdth" 92;font-size:clamp(2rem,5.4vw,5rem);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.mani .wd{opacity:.16;transition:opacity .2s}
+.mani .wd.on{opacity:1}
+.mani em{font-style:normal;color:var(--rec)}
+</style>
+<section class="mani" aria-label="What I do">
+  <p id="mani">An ad people watch to the end is a story, a rhythm and a product you want to touch. I start from your product pages and deliver the finished film.</p>
+</section>
+
+<style>
+.piste{position:relative}
+.ch{--fh:min(66vh,680px);position:relative;padding:clamp(64px,10vh,120px) var(--g) clamp(56px,9vh,110px);border-top:1px solid var(--line);background:repeating-linear-gradient(90deg,rgba(236,232,225,.2) 0 1px,transparent 1px 24px) 0 0/100% 9px no-repeat}
+.chh{display:flex;align-items:flex-end;gap:clamp(16px,2.4vw,36px);margin-bottom:clamp(24px,4vh,44px)}
+.no{font-weight:900;font-variation-settings:"wdth" 62;font-size:clamp(4.4rem,10vw,9.5rem);line-height:.74;color:var(--rec);font-variant-numeric:tabular-nums}
+.chap{margin:0;font-weight:850;font-variation-settings:"wdth" 120;font-size:clamp(1.9rem,4.4vw,4rem);line-height:.95;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
+.chapd{margin:10px 0 0;color:var(--mut);max-width:58ch;font-size:1rem}
+.stage{display:grid;grid-template-columns:minmax(190px,270px) auto minmax(260px,410px);justify-content:space-between;align-items:center;gap:clamp(24px,4vw,72px)}
+.solo .stage{grid-template-columns:auto minmax(260px,440px);justify-content:center}
+.bin{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-self:center}
+.clip{width:100%;display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:8px 12px 8px 8px;border:1px solid transparent;border-left:3px solid transparent;border-radius:8px;background:transparent;color:var(--mut);font:inherit;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.clip img{width:46px;aspect-ratio:9/16;object-fit:cover;border-radius:4px;display:block;opacity:.6;transition:opacity .2s}
+.clip b{display:block;color:inherit;font-weight:700;font-size:.95rem;line-height:1.2}
+.clip i{display:block;font-style:normal;font-size:.8rem;line-height:1.3;margin-top:2px}
+.clip:hover{color:var(--ink)}.clip:hover img{opacity:1}
+.clip[aria-pressed="true"]{background:var(--raise);border-color:var(--line);border-left-color:var(--c);color:var(--ink)}.clip[aria-pressed="true"] img{opacity:1}
+.deck{display:grid;grid-template-columns:auto auto auto;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,22px)}
+.arr{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1.25rem;line-height:1;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.arr:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.frames{display:grid}
+.film{grid-area:1/1;opacity:0;visibility:hidden;transform:translateX(calc(var(--d,1)*46px)) scale(.97);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}
+.film.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.frame{position:relative;height:var(--fh);aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#0B0C0E;box-shadow:0 0 0 1px var(--line),0 50px 90px -40px rgba(0,0,0,.95),0 0 120px -30px color-mix(in srgb,var(--c) 45%,transparent)}
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.snd{position:absolute;left:10px;bottom:10px;min-height:38px;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:.45em;padding:.45em .9em;border-radius:999px;font:600 .8rem var(--f);color:#121317;background:rgba(236,232,225,.92)}
+.snd svg{width:14px;height:14px}
+.snd[aria-pressed="true"]{background:var(--rec)}
+.cnt{grid-column:2;margin:0;text-align:center;color:var(--mut);font-weight:600;font-size:.9rem;font-variant-numeric:tabular-nums}.cnt b{color:var(--ink)}
+.solo .arr,.solo .bin,.solo .cnt{display:none}
+.infos{display:grid}
+.info{grid-area:1/1;display:grid;gap:12px;align-content:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.info.on{opacity:1;visibility:visible;transition:opacity .45s .1s}
+.kind{font:700 .8rem var(--f);color:var(--c);font-variation-settings:"wdth" 110}
+.info h3{margin:0;font-weight:840;font-variation-settings:"wdth" 112;font-size:clamp(1.9rem,3vw,2.9rem);line-height:.98}
+.what{margin:0;color:var(--mut);font-size:.95rem}
+.hook{margin:0;font-weight:600;font-size:1.18rem;line-height:1.3}
+.how{margin:0;color:var(--mut);font-size:.95rem;line-height:1.55;border-top:1px solid var(--line);padding-top:12px}
+.lng{display:inline-flex;gap:4px;margin-left:10px;vertical-align:middle}.lng button,.lng i{font:inherit;font-size:.7rem;font-weight:700;font-style:normal;letter-spacing:.04em;padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer}.lng button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#121317}.lng i{cursor:default;color:var(--c);border-color:var(--c)}
+.kit2{margin:0;font-size:.84rem;line-height:1.45;color:var(--mut)}.kit2 b{display:block;color:var(--c);font-weight:700;font-size:.74rem;font-variation-settings:"wdth" 110}
+@media (max-width:1080px){.stage{grid-template-columns:auto minmax(240px,1fr)}.bin{grid-column:1/-1;grid-row:2;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);overflow-x:auto;padding-bottom:4px}}
+@media (max-width:760px){
+ .ch{--fh:auto}
+ .chh{align-items:flex-start;flex-direction:column;gap:14px}
+ .stage,.solo .stage{grid-template-columns:minmax(0,1fr);gap:22px}
+ .deck{grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}.solo .deck{grid-template-columns:minmax(0,1fr)}
+ .arr{width:44px;height:44px;font-size:1.05rem}
+ .frames{justify-items:center}.frame{height:auto;width:min(calc(100vw - 2*var(--g) - 104px),340px)}.solo .frame{width:min(calc(100vw - 2*var(--g)),340px)}
+ .deck{order:-1}.infos{order:1}
+ .bin{grid-column:auto;grid-row:auto;grid-auto-columns:minmax(170px,62%)}
+}
+</style>
+<section class="piste" id="piste" aria-label="The films"><div id="chaps"></div></section>
+
+<style>
+.note{padding:0 var(--g) clamp(60px,9vh,110px);color:var(--mut);font-size:.92rem;max-width:calc(70ch + 2*var(--g));margin:0}
+.how3{border-top:1px solid var(--line);padding:clamp(60px,10vh,120px) var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px)}
+.how3 h2{margin:0;font-weight:850;font-variation-settings:"wdth" 120;font-size:clamp(2.2rem,4.6vw,4.2rem);line-height:.95;text-transform:uppercase;text-wrap:balance}
+.how3 ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px);counter-reset:s}
+.how3 li{counter-increment:s;display:grid;gap:10px;align-content:start}
+.how3 li::before{content:counter(s);font-weight:900;font-variation-settings:"wdth" 62;font-size:3.6rem;line-height:.9;color:var(--rec)}
+.how3 b{font-weight:700;font-size:1.08rem}.how3 span{color:var(--mut);font-size:.95rem}
+.tools{margin:0;color:var(--mut);font-size:.92rem;border-top:1px solid var(--line);padding-top:16px}
+.tools b{color:var(--ink);font-weight:600}
+.soft{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.soft li{display:flex;align-items:center;gap:.55em;padding:.5em .95em;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:.92rem;background:var(--raise)}
+.soft li::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--k)}
+.kit{grid-column:2;display:grid;gap:14px}.softh{margin:8px 0 0;color:var(--mut);font-size:.88rem}
+@media (max-width:860px){.how3,.how3 ol{grid-template-columns:minmax(0,1fr)}.kit{grid-column:1}}
+</style>
+<p class="note">The brand ads are concepts: none was commissioned or aired by the brands. They show what I would make for them, built from their real products and their own claims.</p>
+<section class="how3" aria-labelledby="how">
+  <h2 id="how">How we work</h2>
+  <ol>
+    <li><b>You give me a brand.</b><span>I read every product page to reuse its real claims, tone and colours.</span></li>
+    <li><b>I show you the frames first.</b><span>Every shot as a still, so you approve the staging before anything moves. Then animation, voice, music and editing.</span></li>
+    <li><b>We make variations.</b><span>Several hooks for your tests, in 9:16, 4:5 and 1:1. White label if you're an agency.</span></li>
+  </ol>
+  <div class="kit">
+  <p class="tools">On every film, <b>concept, generation, editing and sound</b> are done by me. Tools: Higgsfield (Nano Banana, Kling, Seedance, Wan), ElevenLabs for voices and music, custom editing and motion design.</p>
+  <p class="softh">Editing and post-production software</p>
+  <ul class="soft">
+    <li style="--k:#9999FF">Adobe Premiere Pro</li>
+    <li style="--k:#CF96FD">Adobe After Effects</li>
+    <li style="--k:#31A8FF">Adobe Photoshop</li>
+    <li style="--k:#E64B3D">DaVinci Resolve</li>
+  </ul>
+  </div>
+</section>
+
+<style>
+.end{background:var(--raise);border-top:1px solid var(--line);padding:clamp(70px,12vh,150px) var(--g) 40px;display:grid;gap:26px;justify-items:start}
+.end h2{margin:0;font-weight:880;font-variation-settings:"wdth" 125;font-size:clamp(2.6rem,7.4vw,7rem);line-height:.9;text-transform:uppercase;letter-spacing:-.015em;max-width:14ch}
+.end p{margin:0;max-width:52ch;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+.mail{color:var(--ink);font-weight:600;text-underline-offset:5px;text-decoration-color:var(--line);overflow-wrap:anywhere}
+.sig{font-size:.84rem;color:var(--mut);padding-top:40px}
+</style>
+<footer class="end" id="contact">
+  <h2>A product to bring to life on video?</h2>
+  <p>Let's talk for 10 minutes. I'll look at your current ads and tell you what I'd do with them.</p>
+  <div class="row">
+    <a class="btn red" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0cwcv45JzkZYWxirn-NFRK-kgFDOPSxXv7vUfja3_UOU8XHji3Lu3eal9wB-mscB9xuFgsKiVN" target="_blank" rel="noopener">Book a call</a>
+    <a class="mail" href="mailto:arthur.parois.contact@gmail.com">arthur.parois.contact@gmail.com</a>
+    <span class="mail">+33 6 22 99 86 63</span>
+  </div>
+  <p class="sig">Arthur Parois, Nantes, France. The brands shown own their names, logos and visuals. <a href="../">Version française</a></p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const C={
+ perf:["Performance pack","One brand, two forms, three hooks to test: short ads built to convert."],
+ sig:["Signature films","Real products and bold ideas: this is where I push the staging furthest."],
+ drama:["Drama","A short acted series, lip-synced dialogue and a twist: the format that keeps people watching to the end."],
+ ugc:["AI UGC","A creator talking to camera, filmed like on a phone, fully generated."],
+ prod:["Product ads","Built from the brand's own photos and product-page claims, ready to run."],
+ chan:["Channel videos","Episodes for Instagram and TikTok: one identity held from episode to episode, one voice, one rhythm."]};
+const F=[
+ {k:"lq1",o:"Nano Banana 3 (stills, from the official product photos), Seedance 2.5 and 2.0 (animation), ElevenLabs (voice and music), Claude (editing, captions)",r:"Concept, script, generation, editing, sound",ch:"perf",c:"#9C8BD9",t:"Loop Quiet 2",w:"Foam vs Loop",kind:"Voiceover comparison",d:26.4,h:"“Foam earplugs. You squash them, they pop back out.”",x:"21 one-second shots, nine people, nobody talks to camera: the form of the brand's own ads. Every claim comes from the product page: up to 24 dB, 4 tip sizes, 100-day trial. Also delivered as a 15-second cut and in 4:5."},
+ {k:"lq2",o:"Nano Banana 3 (stills, from the official product photos), Seedance 2.5 and 2.0 (animation), ElevenLabs (voice and music), Claude (editing, captions)",r:"Concept, script, generation, editing, sound",ch:"perf",c:"#B9A6E0",t:"Loop Quiet 2",w:"Three hooks to test",kind:"Hooks",d:9.3,h:"“Working from home. Peaceful, they said.”",x:"The same ad with three openings: the comparison, the situation you recognise, the call-out to one specific person. Only the first three seconds change, to find out which one holds attention best."},
+ {k:"lq3",o:"The brand's official renders, Claude (motion design in code, sound effects, mix), ElevenLabs (voice and music)",r:"Concept, motion design, sound",ch:"perf",c:"#6F5FA8",t:"Loop Quiet 2",w:"The product in 13 seconds",kind:"Motion design",d:13.0,h:"“Up to 24 decibels of noise reduction.”",x:"The brand's official renders, animated type and sound effects locked to every move. No generated images."},
+ {k:"tz",en:1,o:"Higgsfield Soul (images), Seedance 2.0 (animation), Claude (editing and sound design)",r:"Concept, script, generation, editing, sound",ch:"sig",c:"#E39A88",t:"Testicuzzi",w:"A warm bath for testicles",kind:"Product comedy",d:31,h:"“Take good care of them.”",x:"A run of gags in tight shots, from balloons to pétanque balls, up to a very serious product reveal."},
+ {k:"bk",o:"GPT Image 2 (3D images), Kling 4 (animation), ElevenLabs Music, Claude (motion design and editing)",r:"Concept, script, generation, editing, sound",ch:"sig",c:"#8FB0C2",t:"Brick",w:"Blocks distracting apps",kind:"3D animation",d:33.5,h:"“Reclaim your time, Brick by Brick.”",x:"Notifications turn into creatures that take over the evening. One tap on the Brick and they turn into bricks."},
+ {k:"td",en:1,o:"Nano Banana 3 (images), Seedance 2.5 (animation and dialogue), Seed Audio (voice), ElevenLabs Music, Claude (editing)",r:"Concept, screenplay, dialogue, generation, editing, sound",ch:"drama",c:"#6F8FD8",t:"Tediber",w:"Mattress, “3:12 a.m.”",kind:"3D dialogue drama",d:42.9,h:"“No, I'm the one who can't take it anymore!”",x:"A fight at 3 a.m., two sofas, a mattress ringing at the door. Acted, lip-synced dialogue, then the brand's tagline."},
+ {k:"bc",o:"Real archive footage, AI voice-over (Higgsfield), Claude (collage and motion design in code)",r:"Script, editing, motion design, sound",ch:"chan",c:"#E8862F",t:"Fait d'histoire No. 002",w:"BitConnect, the $2.4 billion scream",kind:"History channel",d:42.9,h:"“This scream is worth $2.4 billion.”",x:"Digital collage: real archive footage, black-and-white photos and colour screens, with voice-over and editing paced by the story."},
+ {k:"hk",en:1,o:"Nano Banana 3 (images), Seedance 2.5 (animation and voice), Claude (editing and captions)",r:"Concept, script, generation, editing",ch:"ugc",c:"#F0617A",t:"Heykiz",w:"Lip Stain Peel-Off",kind:"AI UGC",d:20.7,h:"“I'm gonna show you the most satisfying thing of my day.”",x:"The peel-off in close-up, the coffee and tissue test, then “twelve hours later, still here”. Every claim comes from the product page."},
+ {k:"jf",o:"Brand visuals, Claude (motion design in code), ElevenLabs Music",r:"Concept, motion design, editing, sound",ch:"prod",c:"#F3B4C1",t:"Jour Férié",w:"“La neige qui tombe” puzzle",kind:"Motion design",d:17.7,h:"“Tonight, we put the phone down.”",x:"The puzzle comes together piece by piece, then snow starts falling inside the illustration."},
+ {k:"st",o:"Brand visuals, Claude (motion design in code), ElevenLabs Music",r:"Concept, motion design, editing, sound",ch:"prod",c:"#D9B44A",t:"Stoneleaf",w:"Translucent stone sheet",kind:"Product film",d:18,h:"“A sheet of stone. Light it up.”",x:"The stone lights up, then settles into the kitchen, around the fireplace, into the bathroom."},
+ {k:"el",o:"Brand visuals, Claude (motion design in code), ElevenLabs Music",r:"Concept, motion design, editing, sound",ch:"prod",c:"#C2408F",t:"Éloène",w:"Iris, modular earrings",kind:"Motion design",d:20.8,h:"“When boldness becomes modular.”",x:"Pick your colours, combine three flower sizes: one pair, endless combinations."},
+ {k:"cr",o:"AI images (Higgsfield), AI voice-over (Higgsfield), Claude (animation in code and captions)",r:"Script, generation, animation, editing, sound",ch:"chan",c:"#8C80D6",t:"Le ciel raconte",w:"The substitute king",kind:"Esoteric channel",d:19,h:"“In Mesopotamia, an eclipse foretold the king's death.”",x:"An animated starry sky, silhouettes and a cuneiform tablet: the picture follows the voice word by word."},
+ {k:"pl",en:1,o:"GPT Image 2 (images), Kling 4 (animation), ElevenLabs Music, Claude (editing and sound design)",r:"Concept, script, generation, editing, sound",ch:"sig",c:"#CFC8BD",t:"Pilule Pet",w:"Pills to make your farts smell nice",kind:"Perfume film",d:39.1,h:"“The scent comes from within.”",x:"A real black-and-white perfume film. The product descends through a beam of light in slow motion, then everything stops dead."}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const mm=s=>Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0");
+const ico='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 6h3l4-3v10L5 10H2z"/></svg>';
+const CH=Object.keys(C).map(ch=>({ch,films:F.filter(f=>f.ch===ch)})).filter(c=>c.films.length);
+$("chaps").innerHTML=CH.map((c,ci)=>{const solo=c.films.length<2;return `<section class="ch${solo?" solo":""}" id="ch-${c.ch}" data-ch="${c.ch}" aria-labelledby="h-${c.ch}"><div class="chh"><span class="no" aria-hidden="true">${String(ci+1).padStart(2,"0")}</span><div><h2 class="chap" id="h-${c.ch}">${esc(C[c.ch][0])}</h2><p class="chapd">${esc(C[c.ch][1])}</p></div></div><div class="stage"><ul class="bin">${c.films.map((f,i)=>`<li><button type="button" class="clip" data-k="${f.k}" style="--c:${f.c}" aria-pressed="${i?"false":"true"}"><img src="${f.k}.jpg" alt="" loading="lazy"><span><b>${esc(f.t)}</b><i>${esc(f.w)}, ${mm(f.d)}</i></span></button></li>`).join("")}</ul><div class="deck"><button type="button" class="arr prev" aria-label="Previous film">←</button><div class="frames">${c.films.map((f,i)=>`<article class="film${i?"":" on"}" id="f-${f.k}" data-k="${f.k}" style="--c:${f.c}"><div class="frame"><video id="v-${f.k}" src="${f.k}${f.en?"_en":""}.mp4" poster="${f.k}.jpg" preload="none" muted loop playsinline></video><button class="snd" type="button" id="s-${f.k}" aria-pressed="false">${ico}<span>Listen</span></button></div></article>`).join("")}</div><button type="button" class="arr next" aria-label="Next film">→</button><p class="cnt" aria-live="polite"><b>1</b> / ${c.films.length}</p></div><div class="infos">${c.films.map((f,i)=>`<div class="info${i?"":" on"}" id="i-${f.k}" style="--c:${f.c}"><div><span class="kind">${esc(f.kind)}</span>${f.en?`<span class="lng" role="group" aria-label="Video language"><button type="button" data-k="${f.k}" data-l="en" aria-pressed="true">EN</button><button type="button" data-k="${f.k}" data-l="fr" aria-pressed="false">FR</button></span>`:((f.k==="bk"||f.k.slice(0,2)==="lq")?`<span class="lng"><i>EN</i></span>`:`<span class="lng"><i>French audio</i></span>`)}</div><h3>${esc(f.t)}</h3><p class="what">${esc(f.w)}, ${mm(f.d)}</p><p class="hook">${esc(f.h)}</p><p class="how">${esc(f.x)}</p><p class="kit2"><b>Tools</b> ${esc(f.o)}</p><p class="kit2"><b>My role</b> ${esc(f.r)}</p></div>`).join("")}</div></div></section>`}).join("");
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const narrow=()=>innerWidth<860||innerHeight<560;
+/* son : une seule source audible à la fois */
+const reel=$("reel");
+const portrait=innerWidth<700&&innerHeight>innerWidth;reel.poster=portrait?"reel-m.jpg":"reel.jpg";reel.src=portrait?"reel-m.mp4":"reel.mp4";
+const p0=reel.play();if(p0&&p0.catch)p0.catch(()=>{});
+let loud=null;
+const setBtn=(b,on,txt)=>{b.setAttribute("aria-pressed",on?"true":"false");b.querySelector("span").textContent=txt};
+const hush=()=>{reel.muted=true;setBtn($("reelSound"),false,"Showreel with sound");F.forEach(f=>{const v=$("v-"+f.k);v.muted=true;setBtn($("s-"+f.k),false,"Listen")});loud=null};
+$("reelSound").addEventListener("click",()=>{if(loud==="reel"){hush();return}hush();loud="reel";reel.muted=false;try{reel.currentTime=0}catch(e){}const p=reel.play();if(p&&p.catch)p.catch(()=>{});setBtn($("reelSound"),true,"Mute")});
+const play=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+document.querySelectorAll(".lng button").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.k,l=b.dataset.l,v=$("v-"+k),src=k+(l==="en"?"_en":"")+".mp4";if(v.getAttribute("src")===src)return;const t=v.currentTime||0,wasOn=!v.paused;v.setAttribute("src",src);v.load();v.addEventListener("loadedmetadata",()=>{try{v.currentTime=Math.min(t,(v.duration||t)-.1)}catch(e){}if(wasOn||loud===k)play(v)},{once:true});b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"))}));
+F.forEach(f=>{const v=$("v-"+f.k),b=$("s-"+f.k);b.addEventListener("click",()=>{if(loud===f.k){hush();return}hush();loud=f.k;v.muted=false;try{v.currentTime=0}catch(e){}play(v);setBtn(b,true,"Mute")})});
+/* timecode */
+const tot=F.reduce((a,f)=>a+f.d,0),pad=n=>String(Math.floor(n)).padStart(2,"0");
+const tcOut=s=>{$("tc").textContent=`${pad(s/3600)}:${pad(s/60%60)}:${pad(s%60)}:${pad((s%1)*25)}`};
+/* un film actif par chapitre ; le chapitre à l'écran joue le sien */
+const cur={},seen=new Set();CH.forEach(c=>cur[c.ch]=0);
+const activeOf=ch=>CH.find(c=>c.ch===ch).films[cur[ch]];
+const sync=()=>{CH.forEach(c=>c.films.forEach((f,i)=>{const v=$("v-"+f.k),on=i===cur[c.ch]&&seen.has(c.ch);if(on){if(!calm||loud===f.k)play(v)}else{if(loud===f.k)hush();v.pause()}}))};
+const setFilm=(ch,i,dir)=>{const c=CH.find(x=>x.ch===ch),n=c.films.length;i=(i%n+n)%n;if(i===cur[ch])return;const sec=$("ch-"+ch),old=c.films[cur[ch]],nw=c.films[i];
+  $("f-"+nw.k).style.setProperty("--d",dir||1);$("f-"+old.k).style.setProperty("--d",-(dir||1));
+  cur[ch]=i;c.films.forEach((f,j)=>{$("f-"+f.k).classList.toggle("on",j===i);$("i-"+f.k).classList.toggle("on",j===i)});
+  sec.querySelectorAll(".clip").forEach((b,j)=>b.setAttribute("aria-pressed",j===i?"true":"false"));sec.querySelector(".cnt b").textContent=i+1;sync()};
+CH.forEach(c=>{const sec=$("ch-"+c.ch);
+  sec.querySelector(".prev").addEventListener("click",()=>setFilm(c.ch,cur[c.ch]-1,-1));
+  sec.querySelector(".next").addEventListener("click",()=>setFilm(c.ch,cur[c.ch]+1,1));
+  sec.querySelectorAll(".clip").forEach((b,j)=>b.addEventListener("click",()=>setFilm(c.ch,j,j>cur[c.ch]?1:-1)));
+  let x0=null;const fr=sec.querySelector(".frames");
+  fr.addEventListener("pointerdown",e=>{x0=e.target.closest("button")?null:e.clientX});
+  fr.addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>45)setFilm(c.ch,cur[c.ch]+(dx<0?1:-1),dx<0?1:-1)});
+});
+const inView=()=>{let best=null,bd=1e9;CH.forEach(c=>{const r=$("ch-"+c.ch).querySelector(".deck").getBoundingClientRect(),d=Math.abs(r.top+r.height/2-innerHeight/2);if(r.bottom>0&&r.top<innerHeight&&d<bd){bd=d;best=c.ch}});return best};
+addEventListener("keydown",e=>{if(/input|textarea/i.test(e.target.tagName)||(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"))return;const ch=inView();if(!ch||CH.find(c=>c.ch===ch).films.length<2)return;e.preventDefault();const d=e.key==="ArrowRight"?1:-1;setFilm(ch,cur[ch]+d,d)});
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{const ch=e.target.closest(".ch").dataset.ch;if(e.isIntersecting)seen.add(ch);else seen.delete(ch)});sync()},{threshold:.45});CH.forEach(c=>io.observe($("ch-"+c.ch).querySelector(".deck")))}
+/* manifeste : les mots s'allument */
+const mani=$("mani");mani.innerHTML=mani.textContent.split(" ").map(w=>`<span class="wd">${esc(w)}</span>`).join(" ");
+const words=[...mani.querySelectorAll(".wd")];
+const okGsap=window.gsap&&window.ScrollTrigger;
+if(okGsap&&!calm){
+  gsap.registerPlugin(ScrollTrigger);
+  /* nom : les lettres s'élargissent */
+  const nm=$("name");nm.querySelectorAll(".w").forEach(w=>{w.innerHTML=[...w.textContent].map(c=>`<span class="l">${esc(c)}</span>`).join("")});
+  gsap.from("#name .l",{"--w":62,yPercent:60,opacity:0,duration:1.2,ease:"expo.out",stagger:.045,delay:.15});
+  gsap.from(".hrow",{opacity:0,y:20,duration:.9,delay:.9,ease:"power2.out"});
+  ScrollTrigger.create({trigger:".mani",start:"top 75%",end:"bottom 45%",scrub:true,onUpdate:s=>{const n=Math.round(s.progress*words.length);words.forEach((w,i)=>w.classList.toggle("on",i<n))}});
+  ScrollTrigger.create({start:0,end:"max",onUpdate:s=>tcOut(s.progress*tot)});
+  gsap.utils.toArray(".ch").forEach(el=>{gsap.from(el.querySelectorAll(".no,.chap,.chapd"),{y:40,opacity:0,duration:.8,ease:"power3.out",stagger:.07,scrollTrigger:{trigger:el,start:"top 78%",once:true}});gsap.from(el.querySelector(".frames"),{scale:.93,opacity:0,duration:.9,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 62%",once:true}})});
+}else{words.forEach(w=>w.classList.add("on"))}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(window.ScrollTrigger)ScrollTrigger.refresh()});
+}
+</script>
+</body>
+</html>
